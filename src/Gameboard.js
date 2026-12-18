@@ -6,26 +6,24 @@ class Gameboard {
     }
 
     placeShip = (x,y, direction, ship) => {
-            if(this.isValidMove(x,y, direction, ship)){
                 if(direction === "horizontal") {
                     this.placeHorizontally(x, y, ship)
                 } else {
                     this.placeVertically(x, y, ship)
                 }
-            } else {
-                alert("Invalid Placement")
-            }
     }
+    
 
-    allShipsSunk = (activePlayer) => {
-        const playerShips = this.tiles.filter((tile) => tile.content && tile.content.owner === activePlayer )
+    allShipsSunk = () => {
+        const playerShips = this.tiles.filter((tile) => tile.content && !tile.marked )
         if(playerShips.length === 0) {
             return true
         }
         return false
     }
-    hitsEnemyShip = (tile, activePlayer) => {
-        if(tile.content && tile.content.owner !== activePlayer) {
+  
+    hitsEnemyShip = (tile) => {
+        if(tile.content) {
             return true
         } 
         return false
@@ -37,9 +35,8 @@ class Gameboard {
         }
         return false
     }
-    receiveAttack = (x, y, activePlayer) => {
-        const tile = this.tiles.find((tile) => tile.column === x && tile.row === y )
-        if(this.hitsEnemyShip(tile, activePlayer)) {
+    receiveAttack = (tile) => {
+        if(this.hitsEnemyShip(tile)) {
             tile.content.hit()
             tile.marked = true
         } else if(this.hitsEmptyTile(tile)) {
@@ -66,8 +63,8 @@ class Gameboard {
             if(areaRow < 1 || areaRow > 10) {
                 continue
             }
-            for(let column = x -1; column < (x + ship.length + 1); column++ ) {
-                if(column < 1 && column === x - 1 || column > 10 && column === x + ship.length + 1) {
+            for(let column = x -1; column <= (x + ship.length); column++ ) {
+                if(column < 1 && column === x - 1 || column > 10 && column === x + ship.length) {
                 continue
                 }
                 const tile = this.tiles.find((tile) => tile.column === column && tile.row === areaRow )
@@ -83,8 +80,8 @@ class Gameboard {
             if(areaColumn < 1 || areaColumn > 10) {
                 continue
             }
-            for(let row = y - 1; row < (y + ship.length + 1); row++ ) {
-                if(row < 1 && row === (y - 1) || row > 10 && row === (y + ship.length + 1)) {
+            for(let row = y - 1; row <= (y + ship.length); row++ ) {
+                if(row < 1 && row === (y - 1) || row > 10 && row === (y + ship.length)) {
                     continue
                 }
                 const tile = this.tiles.find((tile) =>  tile.column === areaColumn && tile.row === row )

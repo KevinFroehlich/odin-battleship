@@ -39,8 +39,14 @@ class Player {
     deselectShip = () => {
         this.selectedShip = undefined
     }
-    selectAttackTarget = (tile, enemyPlayer) => {
-        enemyPlayer.gameboard.receiveAttack(tile.column, tile.row, this)
+    isValidTarget = (tile) => {
+        if(tile.marked) {
+            return false
+        }
+        return true
+    }
+    selectAttackTarget = ( tile, computerPlayer ) => {
+            computerPlayer.gameboard.receiveAttack(tile)
     }
 
     getHitShipTiles = () => {
@@ -55,6 +61,20 @@ class Player {
 
     hasLost = () => {
         return this.gameboard.allShipsSunk(this)
+    }
+    getComputerTarget = (humanPlayer) =>  {
+        let column
+        let row
+        let tile
+         do {
+         column = this.randomNumber(1,10)
+         row = this.randomNumber(1,10)
+        tile = humanPlayer.gameboard.tiles.find((tile) => tile.column === column && tile.row === row)
+        } while(!this.isValidTarget(tile))
+        return tile
+    }
+     randomNumber = (min, max) => {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
  }

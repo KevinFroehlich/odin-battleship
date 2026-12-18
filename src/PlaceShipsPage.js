@@ -1,7 +1,6 @@
-import { Ship } from "./Ship.js"
-import { Gameboard } from "./Gameboard.js"
-import { Tile } from "./Tile.js"
-import { Player } from "./Player.js"
+import { ShootShipsPage } from "./ShootShipsPage.js"
+import { prepareAiBoard } from "./prepareAiBoard.js"
+
 
 function PlaceShipsPage(humanPlayer, computerPlayer) {
 
@@ -10,11 +9,12 @@ function PlaceShipsPage(humanPlayer, computerPlayer) {
     const shipContainer = document.createElement("div")
     shipContainer.id = "ship-container"
     const boardContainer = document.createElement("div")
-    boardContainer.id = "board-container"
+    boardContainer.classList.add("board-container")
 
 
     const buildShiplist = (humanPlayer, shipContainer, contentContainer) => {
         shipContainer.innerHTML = ""
+        shipContainer.textContent = `Direction: ${humanPlayer.selectedDirection}`
         humanPlayer.shipBox.forEach((ship) => {
             const shipBody = document.createElement("div")
             shipBody.classList.add("ship-body")
@@ -66,7 +66,10 @@ function PlaceShipsPage(humanPlayer, computerPlayer) {
             })
             cell.addEventListener("contextmenu", (e) => {
                 e.preventDefault()
-                humanPlayer.toggleDirection()
+                if(humanPlayer.selectedShip){
+                    humanPlayer.toggleDirection()
+                    PlaceShipsPage(humanPlayer, computerPlayer)
+                }
             })
             boardContainer.append(cell)
         
@@ -86,6 +89,10 @@ function selectTile(tile) {
 }
     buildShiplist(humanPlayer, shipContainer, contentContainer)
     buildGameboard(humanPlayer, boardContainer, contentContainer)
+    if(humanPlayer.shipBox.length === 0) {
+        prepareAiBoard(computerPlayer)
+        ShootShipsPage(humanPlayer, computerPlayer, contentContainer)
+    }
 }
 
 export { PlaceShipsPage }

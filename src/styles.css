@@ -4,10 +4,15 @@
     border: 3px solid black;
 }
 
-#board-container {
+.tile:hover {
+    outline: 2px solid rgb(0, 255, 13);
+}
+
+.board-container {
     display: grid;
     grid-template-columns: repeat(10, 50px);
     grid-template-rows: repeat(10, 50px);
+    grid-auto-flow: column;
 }
 
 #ship-container {
@@ -44,4 +49,14 @@
 
 .tile.ship-tile {
    background-color: aquamarine;
+}
+
+.marked-tile {
+    background-color: red;
+}
+.marked-tile.ship-tile {
+    background-color: blueviolet;
+}
+.computer-ship-tile.marked-tile {
+    background-color: blueviolet;
 }

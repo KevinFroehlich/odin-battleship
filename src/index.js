@@ -5,6 +5,7 @@ const contentContainer = document.querySelector("#content")
 const nameInput = document.createElement("input")
 nameInput.id = "name"
 nameInput.type = "text"
+nameInput.placeholder = "Enter your Name"
 const startGameButton = document.createElement("button")
 startGameButton.textContent = "Start Game"
 startGameButton.addEventListener("click", () => {
