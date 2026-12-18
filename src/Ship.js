@@ -1,12 +1,14 @@
 class Ship {
-    constructor(length) {
+    constructor(length, activePlayer, id) {
+        this.id = id
+        this.owner = activePlayer
         this.length = length
         this.hits = 0
         this.isSunk = () => {
             return this.length === this.hits
         }
-        this.hit = (damage) => {
-           this.hits = this.hits + damage
+        this.hit = () => {
+           this.hits++
         }
     }
 

@@ -3,6 +3,7 @@ class Tile {
         this.column = column
         this.row = row
         this.content
+        this.marked = false
     }
 }
 
