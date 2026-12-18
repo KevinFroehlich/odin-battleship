@@ -106,18 +106,17 @@ test('returns true if no player ship is on the board', () => {
 
 test('increments the targets hit property if a ship is hit', () => {
     const player = new Player("human", "Kevin")
-    const computer = new Player("computer")
     const ship = player.shipBox.find((ship) => ship.id = 1)
     player.gameboard.placeShip(5,5,player.selectedDirection, ship)
-    player.gameboard.receiveAttack(5,5, computer)
+    const tile = player.gameboard.tiles.find((tile) => tile.column === 5 && tile.row === 5)
+    player.gameboard.receiveAttack(tile)
   expect(ship.hits).toBe(1);
 });
 
 test('changes the targeted tiles marked property to true if no ship is hit', () => {
     const player = new Player("human", "Kevin")
-    const computer = new Player("computer")
     const tile = player.gameboard.tiles.find((tile) => tile.column === 5 && tile.row === 5)
-    player.gameboard.receiveAttack(5,5, computer)
+    player.gameboard.receiveAttack(tile)
   expect(tile.marked).toBe(true);
 });
 
@@ -132,17 +131,12 @@ test('returns an array with all the marked tile objects', () => {
 
 test('returns an array with all the marked tile objects that contain a ship object ', () => {
     const player = new Player("human", "Kevin")
-    const computer = new Player("computer")
     const ship = player.shipBox.find((ship) => ship.id = 1)
     player.toggleDirection()
-
-    player.gameboard.placeShip(5,5,player.selectedDirection, ship)
-    player.gameboard.receiveAttack(5,5, computer)
-    player.gameboard.receiveAttack(5,6, computer)
-
     const tile1 = player.gameboard.tiles.find((tile) => tile.column === 5 && tile.row === 5)
     const tile2 = player.gameboard.tiles.find((tile) => tile.column === 5 && tile.row === 6)
-    
-
+    player.gameboard.placeShip(5,5,player.selectedDirection, ship)
+    player.gameboard.receiveAttack(tile1)
+    player.gameboard.receiveAttack(tile2)
   expect(player.getHitShipTiles()).toEqual([tile1,tile2]);
 });
